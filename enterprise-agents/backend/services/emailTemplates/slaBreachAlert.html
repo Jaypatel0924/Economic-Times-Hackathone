@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .alert-banner {
+            background-color: #fff3cd;
+            border-left: 4px solid #dc3545;
+            padding: 15px 20px;
+            margin: 20px;
+            border-radius: 6px;
+        }
+        .alert-banner p {
+            margin: 0;
+            color: #856404;
+            font-weight: 600;
+        }
+        .content {
+            padding: 30px;
+        }
+        .task-box {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #dc3545;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .task-box h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            font-weight: 600;
+            color: #dc3545;
+        }
+        .action-required {
+            background-color: #f8d7da;
+            border: 2px solid #dc3545;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .action-required h4 {
+            margin: 0 0 10px 0;
+            color: #721c24;
+        }
+        .action-required ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .action-required li {
+            margin: 8px 0;
+            color: #721c24;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚠️ SLA Breach Alert</h1>
+        </div>
+        
+        <div class="alert-banner">
+            <p>🚨 URGENT: A task has breached its SLA deadline</p>
+        </div>
+        
+        <div class="content">
+            <p>Hi {{ownerName}},</p>
+            
+            <p>This is a critical alert regarding a task that has exceeded its SLA deadline and has been reassigned to you for immediate action.</p>
+            
+            <div class="task-box">
+                <h3>{{taskTitle}}</h3>
+                
+                <div class="detail-row">
+                    <span class="label">Original Deadline:</span>
+                    <span>{{deadline}}</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="label">Days Overdue:</span>
+                    <span style="color: #dc3545; font-weight: 600;">{{daysOverdue}} days</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="label">Priority:</span>
+                    <span style="font-weight: 600; color: #dc3545;">{{priority}}</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="label">Previous Owner:</span>
+                    <span>{{previousOwner}}</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="label">Description:</span>
+                </div>
+                <p style="margin: 10px 0 0 0; color: #666;">{{description}}</p>
+            </div>
+            
+            <div class="action-required">
+                <h4>🎯 Action Required</h4>
+                <ul>
+                    <li>Review the task immediately</li>
+                    <li>Assess the current status and any blockers</li>
+                    <li>Update the task status in the system</li>
+                    <li>Communicate progress with stakeholders</li>
+                    <li>Complete or escalate as needed</li>
+                </ul>
+            </div>
+            
+            <p style="text-align: center;">
+                <a href="{{taskUrl}}" class="btn">View Task & Take Action</a>
+            </p>
+            
+            <p><strong>Impact:</strong> This SLA breach affects service quality and customer satisfaction. Your immediate attention is critical.</p>
+            
+            <p>If there are obstacles preventing completion, please reach out to your manager or the project lead immediately.</p>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; {{year}} Enterprise Agents. All rights reserved.</p>
+            <p>This is a critical alert. Please prioritize accordingly.</p>
+        </div>
+    </div>
+</body>
+</html>

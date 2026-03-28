@@ -1,0 +1,561 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SKILLS MANAGER COMPONENT STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.skills-manager {
+  background: var(--bg-elevated);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   HEADER
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.skills-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.skills-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.btn-add-skill {
+  padding: 0.6rem 1.2rem;
+  background: var(--accent);
+  color: var(--bg-base);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.btn-add-skill:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   ADD SKILL FORM
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.add-skill-form {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.btn-save {
+  flex: 1;
+  padding: 0.8rem;
+  background: var(--green);
+  color: var(--bg-base);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-save:hover {
+  opacity: 0.9;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 0.8rem;
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background: var(--border);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   TABS
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.skills-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 0.7rem 1.2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.tab:hover {
+  color: var(--accent);
+}
+
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-count {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg-base);
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  margin-left: 0.5rem;
+  font-weight: 700;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   SKILLS LIST
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.skills-list {
+  margin-bottom: 2rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.skill-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  transition: all 0.2s ease;
+}
+
+.skill-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 212, 255, 0.2);
+  border-color: var(--accent);
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.skill-name h4 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.skill-category {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: var(--bg-base);
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+}
+
+.btn-remove {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.2rem 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-remove:hover {
+  transform: scale(1.2);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   PROFICIENCY
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.proficiency-section {
+  margin-bottom: 1rem;
+}
+
+.proficiency-section label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #999;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.proficiency-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prof-icon {
+  font-size: 1.2rem;
+}
+
+.prof-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: 0.5rem;
+}
+
+.prof-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #f59e0b 0%, #10b981 50%, #3b82f6 100%);
+  border-radius: 2px;
+  flex: 1;
+  min-width: 100px;
+  max-width: 150px;
+}
+
+.proficiency-selector {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.prof-btn {
+  flex: 1;
+  padding: 0.8rem;
+  background: var(--bg-surface);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.prof-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.prof-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-base);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   EXPERIENCE & BADGES
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.experience {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+}
+
+.verified-badge {
+  display: inline-block;
+  background: var(--green-dim);
+  color: var(--green);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   ACTIONS
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.skill-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.btn-verify,
+.btn-endorse {
+  flex: 1;
+  padding: 0.5rem 0.8rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.btn-verify:hover,
+.btn-endorse:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   CERTIFICATIONS
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.certifications-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.certs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.certs-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.btn-add-cert {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--bg-base);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-add-cert:hover {
+  opacity: 0.9;
+}
+
+.certs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.cert-item {
+  background: var(--bg-elevated);
+  padding: 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border: 1px solid var(--border);
+}
+
+.cert-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.cert-issuer {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.cert-expiry {
+  font-size: 0.8rem;
+  color: #f59e0b;
+  margin-top: 0.3rem;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   SUMMARY STATS
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.skills-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.stat {
+  text-align: center;
+  padding: 1rem;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: 6px;
+  border: 1px solid var(--border-bright);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.9;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   RESPONSIVE
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .skills-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .certs-list {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    padding: 1rem;
+  }
+
+  .proficiency-selector {
+    flex-wrap: wrap;
+  }
+
+  .skill-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .btn-add-skill {
+    width: 100%;
+  }
+
+  .skills-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .skills-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    padding: 0.8rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}
